@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Owl Carousel</title>
+    <style>
+
+        /* body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #f5f5f5; } */
+        .carousel-container { width: 600px; overflow: hidden; position: relative; }
+        .carousel { display: flex; transition: transform 0.5s ease-in-out; }
+        .carousel div { min-width: 200px; height: 120px; display: flex; justify-content: center; align-items: center; font-size: 2rem; color: white; font-weight: bold; transition: transform 0.5s ease-in-out; }
+        .carousel div.center { transform: scale(1.3); position: relative; z-index: 2; }
+        .c1 { background: #e74c3c; }
+        .c2 { background: #3498db; }
+        .c3 { background: #2ecc71; }
+        .c4 { background: #9b59b6; }
+        .c5 { background: #f1c40f; }
+        .c6 { background: #1abc9c; }
+        .c7 { background: #e67e22; }
+        .c8 { background: #34495e; }
+        .c9 { background: #d35400; }
+        .c10 { background: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel" id="carousel">
+            <div class="c1">1</div>
+            <div class="c2">2</div>
+            <div class="c3">3</div>
+            <div class="c4">4</div>
+            <div class="c5">5</div>
+            <div class="c6">6</div>
+            <div class="c7">7</div>
+            <div class="c8">8</div>
+            <div class="c9">9</div>
+            <div class="c10">10</div>
+        </div>
+    </div>
+    
+    <script>
+        const carousel = document.getElementById('carousel');
+        let index = 0;
+        let items = document.querySelectorAll('.carousel div');
+        const totalItems = items.length;
+
+        for (let i = 0; i < totalItems; i++) {
+            const clone = items[i].cloneNode(true);
+            carousel.appendChild(clone);
+        }
+        items = document.querySelectorAll('.carousel div');
+
+        function updateCarousel() {
+            carousel.style.transition = 'transform 0.5s ease-in-out';
+            carousel.style.transform = `translateX(${-index * 200}px)`;
+
+            const currentIndex = index % totalItems;
+            items.forEach(item => item.classList.remove('center'));
+            items[(index + 1) % items.length].classList.add('center');
+        }
+
+        function moveNext() {
+            index++;
+            updateCarousel();
+
+            if (index === totalItems) {
+                setTimeout(() => {
+                    carousel.style.transition = 'none';
+                    index = 0;
+                    carousel.style.transform = `translateX(0px)`;
+                    updateCarousel();
+                }, 500);
+            }
+        }
+
+        setInterval(() => {
+            moveNext();
+        }, 2000);
+
+        updateCarousel();
+    </script>
+</body>
+</html>
